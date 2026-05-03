@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Asistente de Derivadas</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #006400, #7FFF00);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      width: 350px;
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    input {
+      width: 80%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #4facfe;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #007bff;
+    }
+
+    .resultado {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #222;
+      font-weight: bold;
+    }
+
+    .explicacion {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>📊 Asistente de ecuaciònes</h1>
+
+    <input type="text" id="funcion" placeholder="Ingresa tu operaciòn">
+
+    <br>
+    <button onclick="derivar()">Derivar</button>
+
+    <div class="resultado" id="resultado"></div>
+    <div class="explicacion" id="explicacion"></div>
+  </div>
+
+  <script>
+    function derivar() {
+      let f = document.getElementById("funcion").value.toLowerCase();
+
+      let resultado = "";
+      let explicacion = "";
+
+      if (f.includes("x^2")) {
+        resultado = "Derivada: 2x";
+        explicacion = "Regla: multiplica por el exponente (2) y resta 1 → x¹";
+      }
+
+      else if (f.includes("x^3")) {
+        resultado = "Derivada: 3x²";
+        explicacion = "Regla: multiplica por el exponente (3) y resta 1 → x²";
+      }
+
+      else if (f.includes("x^4")) {
+        resultado = "Derivada: 4x³";
+        explicacion = "Regla: multiplica por el exponente (4) y resta 1 → x³";
+      }
+
+      else if (f.includes("sin")) {
+        resultado = "Derivada: cos(x)";
+        explicacion = "Regla trigonométrica: la derivada de sin(x) es cos(x)";
+      }
+
+      else if (f.includes("cos")) {
+        resultado = "Derivada: -sin(x)";
+        explicacion = "Regla trigonométrica: la derivada de cos(x) es -sin(x)";
+      }
+
+      else if (f.includes("e^x")) {
+        resultado = "Derivada: e^x";
+        explicacion = "Regla: la derivada de e^x es la misma función";
+      }
+
+      else {
+        resultado = "❌ Función no reconocida";
+        explicacion = "Intenta con: x^2, x^3, sin(x), cos(x), e^x";
+      }
+
+      document.getElementById("resultado").innerText = resultado;
+      document.getElementById("explicacion").innerText = explicacion;
+    }
+  </script>
+
+</body>
+</html>

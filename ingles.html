@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Traductor Inglés - Español</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(135deg, #ff7e5f, #feb47b);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      width: 360px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    input {
+      width: 85%;
+      padding: 10px;
+      margin-top: 15px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    button {
+      margin: 10px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #ff7e5f;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #e86b4f;
+    }
+
+    .resultado {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>🌎 Traductor Inglés → Español</h2>
+
+  <button onclick="modoTraducir()">🔤 Traducir</button>
+  <button onclick="modoVoz()">🔊 Pronunciar</button>
+
+  <input type="text" id="texto" placeholder="Ej: hello friend">
+
+  <br>
+  <button onclick="accion()">Aceptar</button>
+
+  <div class="resultado" id="resultado"></div>
+</div>
+
+<script>
+  let modo = "";
+
+  function modoTraducir() {
+    modo = "traducir";
+    document.getElementById("resultado").innerText = "Modo traducción activado";
+  }
+
+  function modoVoz() {
+    modo = "voz";
+    document.getElementById("resultado").innerText = "Modo pronunciación activado";
+  }
+
+  function accion() {
+    let texto = document.getElementById("texto").value.toLowerCase().trim();
+    let resultado = document.getElementById("resultado");
+
+    if (modo === "traducir") {
+
+      // FRASES COMPLETAS
+      let frases = {
+        "good morning": "buenos dias",
+        "good night": "buenas noches",
+        "how are you": "como estas",
+        "i love you": "te amo",
+        "please": "por favor"
+      };
+
+      // DICCIONARIO
+      let diccionario = {
+        "hello": "hola",
+        "goodbye": "adios",
+        "friend": "amigo",
+        "thank": "gracias",
+        "you": "tu",
+        "school": "escuela"
+      };
+
+      if (frases[texto]) {
+        resultado.innerText = "Traducción: " + frases[texto];
+        return;
+      }
+
+      let palabras = texto.split(" ");
+      let traduccion = [];
+
+      for (let i = 0; i < palabras.length; i++) {
+        let palabra = palabras[i];
+
+        if (diccionario[palabra]) {
+          traduccion.push(diccionario[palabra]);
+        } else {
+          traduccion.push("[" + palabra + "]");
+        }
+      }
+
+      resultado.innerText = "Traducción: " + traduccion.join(" ");
+    }
+
+    else if (modo === "voz") {
+      let voz = new SpeechSynthesisUtterance(texto);
+      voz.lang = "en-US";
+      speechSynthesis.speak(voz);
+      resultado.innerText = "🔊 Pronunciando...";
+    }
+
+    else {
+      resultado.innerText = "Selecciona un modo primero";
+    }
+  }
+</script>
+
+</body>
+</html>

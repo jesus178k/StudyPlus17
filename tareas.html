@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Organizador Escolar</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  width: 400px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+input, button {
+  width: 90%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+button {
+  background: #0072ff;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #005bcc;
+}
+
+.tarea {
+  background: #f2f2f2;
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.botones {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.estado {
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.borrar {
+  cursor: pointer;
+  font-size: 18px;
+  color: red;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+  <h2>📚 Organizador Escolar</h2>
+
+  <input type="text" id="tarea" placeholder="Nombre de la tarea">
+  <input type="date" id="fecha">
+
+  <button onclick="agregar()">➕ Asignar tarea</button>
+
+  <p id="mensaje"></p>
+
+  <h3>📌 Historial de tareas</h3>
+  <div id="lista"></div>
+</div>
+
+<script>
+
+function agregar() {
+  let nombre = document.getElementById("tarea").value;
+  let fecha = document.getElementById("fecha").value;
+
+  if (nombre === "" || fecha === "") {
+    alert("Llena todos los campos");
+    return;
+  }
+
+  let lista = document.getElementById("lista");
+
+  let div = document.createElement("div");
+  div.classList.add("tarea");
+
+  div.innerHTML = `
+    <div>
+      📖 ${nombre} <br>
+      📅 ${fecha} <br>
+      <small>✔ Tarea asignada</small>
+    </div>
+
+    <div class="botones">
+      <div class="estado" onclick="cambiarEstado(this)">❌</div>
+      <div class="borrar" onclick="borrarTarea(this)">🗑</div>
+    </div>
+  `;
+
+  lista.appendChild(div);
+
+  document.getElementById("mensaje").innerText = "✔ Tarea asignada";
+
+  document.getElementById("tarea").value = "";
+  document.getElementById("fecha").value = "";
+}
+
+// CAMBIAR ✔ / ❌
+function cambiarEstado(elemento) {
+  if (elemento.innerText === "❌") {
+    elemento.innerText = "✔";
+  } else {
+    elemento.innerText = "❌";
+  }
+}
+
+// BORRAR TAREA
+function borrarTarea(elemento) {
+  let tarea = elemento.parentElement.parentElement;
+  tarea.remove();
+}
+
+</script>
+
+</body>
+</html>
